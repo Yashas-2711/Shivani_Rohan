@@ -1089,6 +1089,7 @@
       .footer-small {
         color: #9e906c;
       }
+      .timeline-label { margin: -4px 0 8px; color: var(--gold); font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
     </style>
   </head>
   <body class="invitation-locked">
@@ -1184,9 +1185,10 @@
             <article class="timeline-item">
               <div class="timeline-card">
                 <div class="timeline-number">Event 01</div>
-                <h3>Ring Ceremony</h3>
+                <h3>The Rings</h3>
+                <div class="timeline-label">Engagement</div>
                 <div class="timeline-date">Friday, 1 January 2027</div>
-                <div class="timeline-time">5:00 PM onwards</div>
+                <div class="timeline-time">5:00 PM</div>
                 <p class="timeline-description">
                   A beautiful beginning to our forever. Join us as we celebrate
                   the exchange of rings and the beginning of a new journey
@@ -1199,7 +1201,8 @@
               <div class="timeline-marker" aria-hidden="true">&#10047;</div>
               <div class="timeline-card">
                 <div class="timeline-number">Event 02</div>
-                <h3>Haldi Ceremony</h3>
+                <h3>The Golden Glow</h3>
+                <div class="timeline-label">Haldi</div>
                 <div class="timeline-date">Friday, 1 January 2027</div>
                 <div class="timeline-time">7:00 PM onwards</div>
                 <p class="timeline-description">
@@ -1211,10 +1214,11 @@
             <article class="timeline-item">
               <div class="timeline-card">
                 <div class="timeline-number">Event 03</div>
-                <h3>Wedding Ceremony</h3>
+                <h3>The Forever</h3>
+                <div class="timeline-label">Wedding</div>
                 <div class="timeline-date">Saturday, 2 January 2027</div>
                 <div class="timeline-time">
-                  6:30 PM · Auspicious Godhuli Muhurat
+                  6:00 PM
                 </div>
                 <p class="timeline-description">
                   Join us as two hearts become one and we begin our beautiful
@@ -1343,7 +1347,7 @@
         timelineObserver.observe(timeline);
       })();
       (function () {
-        const target = new Date("2027-01-02T18:30:00+05:30").getTime();
+        const target = new Date("2027-01-02T18:00:00+05:30").getTime();
         const units = {
           days: 86400000,
           hours: 3600000,
