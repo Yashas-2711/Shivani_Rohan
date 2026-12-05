@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e9" />
+    <meta
+      name="description"
+      content="The wedding invitation of Shivani and Rohan - Saturday, 2 January 2027 in Nashik."
+    />
+    <title>Shivani &amp; Rohan | Our Wedding</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d4af5a' stroke-width='2'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23f0d27b'%3ES%26amp%3BR%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #f7f4ed;
+        --paper: #fffdf9;
+        --sage: #718579;
+        --deep: #263b32;
+        --gold: #b8965d;
+        --rose: #c58f83;
+        --ink: #27332d;
+        --muted: #718078;
+        --line: #e7e0d5;
+        --shadow: 0 22px 60px rgba(38, 59, 50, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 18px;
+      }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      body.invitation-locked {
+        overflow: hidden;
+      }
+      body:not(.main-reveal) > header,
+      body:not(.main-reveal) > main,
+      body:not(.main-reveal) > .blessings,
+      body:not(.main-reveal) > .closing,
+      body:not(.main-reveal) > footer {
+        visibility: hidden;
+      }
+      body.main-reveal > header,
+      body.main-reveal > main,
+      body.main-reveal > .blessings,
+      body.main-reveal > .closing,
+      body.main-reveal > footer {
+        animation: mainPageReveal 1.35s cubic-bezier(.2,.8,.2,1) both;
+      }
+      body.main-reveal > header::after {
+        content: "";
+        position: absolute;
+        z-index: 4;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 226, 135, .18) 50%, transparent 65%);
+        transform: translateX(-120%);
+        animation: goldLightSweep 1.5s .15s ease-out both;
+      }
+      @keyframes mainPageReveal { from { opacity: 0; transform: translateY(34px) scale(.985); filter: brightness(.35); } to { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); } }
+      @keyframes goldLightSweep { to { transform: translateX(120%); } }
+      .welcome-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 28px;
+        background: radial-gradient(
+          circle at 50% 40%,
+          #fffdf9 0%,
+          #f5f1e9 58%,
+          #e5eee7 100%
+        );
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 1s ease,
+          visibility 1s ease;
+      }
+      .welcome-screen::before,
+      .welcome-screen::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(184, 150, 93, 0.28);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .welcome-screen::before {
+        width: min(80vw, 680px);
+        height: min(80vw, 680px);
+      }
+      .welcome-screen::after {
+        width: min(96vw, 820px);
+        height: min(96vw, 820px);
+        border-color: rgba(113, 133, 121, 0.22);
+      }
+      .welcome-screen.is-opening {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .welcome-content {
+        position: relative;
+        z-index: 2;
+        width: min(600px, 100%);
+        text-align: center;
+      }
+      .welcome-kicker {
+        color: var(--sage);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+      .welcome-rings {
+        position: relative;
+        width: 180px;
+        height: 132px;
+        margin: 0 auto 22px;
+      }
+      .ring {
+        position: absolute;
+        top: 28px;
+        width: 92px;
+        height: 92px;
+        border: 4px solid var(--gold);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 5px rgba(184, 150, 93, 0.08),
+          inset 0 0 14px rgba(184, 150, 93, 0.12);
+      }
+      .ring::after {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 35px;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        background: var(--ivory);
+        transform: rotate(45deg);
+      }
+      .ring-left {
+        left: 12px;
+        transform: rotate(-16deg);
+      }
+      .ring-right {
+        right: 12px;
+        transform: rotate(16deg);
+      }
+      .sparkle {
+        position: absolute;
+        color: var(--gold);
+        animation: sparkle 3s ease-in-out infinite;
+      }
+      .sparkle.one {
+        top: 3px;
+        left: 26px;
+      }
+      .sparkle.two {
+        top: 18px;
+        right: 13px;
+        animation-delay: -1.5s;
+      }
+      .sparkle.three {
+        bottom: 8px;
+        left: 84px;
+        animation-delay: -0.7s;
+      }
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.8) rotate(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2) rotate(45deg);
+        }
+      }
+      .welcome-title {
+        margin: 0;
+        color: var(--deep);
+        font-size: clamp(3.2rem, 10vw, 6rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+      .welcome-title span {
+        color: var(--rose);
+        font-size: 0.65em;
+      }
+      .welcome-subtitle {
+        margin: 24px 0 34px;
+        color: var(--muted);
+        font:
+          400 clamp(1.05rem, 2.8vw, 1.35rem)/1.6 "Playfair Display",
+          serif;
+      }
+      .welcome-button {
+        position: relative;
+        min-height: 54px;
+        padding: 0 30px;
+        border: 1px solid var(--deep);
+        border-radius: 100px;
+        background: var(--deep);
+        color: #fffdf9;
+        cursor: pointer;
+        font:
+          700 0.7rem "DM Sans",
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          background 0.25s;
+      }
+      .welcome-button:hover,
+      .welcome-button:focus-visible {
+        background: #3f5b4d;
+        box-shadow: 0 12px 30px rgba(38, 59, 50, 0.2);
+        transform: translateY(-3px);
+      }
+      .welcome-flower {
+        position: absolute;
+        width: 15px;
+        height: 25px;
+        border: 1px solid rgba(197, 143, 131, 0.45);
+        border-radius: 100% 0 100% 0;
+        animation: drift 10s ease-in-out infinite;
+      }
+      .welcome-flower.f1 {
+        top: 20%;
+        left: 12%;
+      }
+      .welcome-flower.f2 {
+        top: 26%;
+        right: 12%;
+        animation-delay: -3s;
+        transform: rotate(100deg);
+      }
+      .welcome-flower.f3 {
+        bottom: 17%;
+        left: 20%;
+        animation-delay: -6s;
+        transform: rotate(42deg);
+      }
+      .welcome-flower.f4 {
+        bottom: 20%;
+        right: 19%;
+        animation-delay: -8s;
+        transform: rotate(130deg);
+      }
+      a {
+        color: inherit;
+      }
+      .hero {
+        min-height: 100svh;
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 40px 24px 72px;
+        background: radial-gradient(
+          circle at 50% 35%,
+          #fffdf9 0%,
+          #f5f1e9 58%,
+          #e8eee8 100%
+        );
+      }
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(113, 133, 121, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .hero::before {
+        width: min(72vw, 620px);
+        height: min(72vw, 620px);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .hero::after {
+        width: min(84vw, 740px);
+        height: min(84vw, 740px);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-color: rgba(184, 150, 93, 0.25);
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 850px;
+        text-align: center;
+      }
+      .eyebrow {
+        color: var(--sage);
+        font-size: 0.69rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      .monogram {
+        display: inline-grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 25px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        color: var(--gold);
+        font:
+          400 1.4rem "Playfair Display",
+          serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        font-weight: 400;
+      }
+      h1 {
+        margin: 25px 0 8px;
+        color: var(--deep);
+        font-size: clamp(4.5rem, 12vw, 9.5rem);
+        line-height: 0.84;
+        letter-spacing: -0.055em;
+      }
+      .amp {
+        margin: 16px 0 12px;
+        color: var(--rose);
+        font:
+          400 clamp(2rem, 5vw, 3.2rem) "Playfair Display",
+          serif;
+      }
+      .hero-lede {
+        max-width: 610px;
+        margin: 34px auto 27px;
+        color: #596961;
+        font:
+          400 clamp(1.08rem, 2.2vw, 1.35rem)/1.75 "Playfair Display",
+          serif;
+      }
+      .hero-date {
+        display: inline-flex;
+        gap: 14px;
+        align-items: center;
+        color: var(--deep);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .hero-date::before,
+      .hero-date::after {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border: 1px solid var(--deep);
+        border-radius: 100px;
+        background: var(--deep);
+        color: #fffdf9;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          color 0.25s;
+      }
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-3px);
+        background: #3f5b4d;
+      }
+      .hero .button {
+        margin-top: 37px;
+      }
+      .scroll-cue {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--sage);
+        font-size: 0.63rem;
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .scroll-cue::after {
+        content: "↓";
+        display: block;
+        margin-top: 4px;
+        color: var(--gold);
+        font-size: 1rem;
+        text-align: center;
+      }
+      .petal {
+        position: absolute;
+        width: 12px;
+        height: 20px;
+        border: 1px solid rgba(197, 143, 131, 0.45);
+        border-radius: 100% 0 100% 0;
+        animation: drift 11s ease-in-out infinite;
+        opacity: 0.65;
+      }
+      .p1 {
+        left: 12%;
+        top: 28%;
+        transform: rotate(35deg);
+      }
+      .p2 {
+        right: 14%;
+        top: 22%;
+        animation-delay: -4s;
+        transform: rotate(110deg);
+      }
+      .p3 {
+        left: 19%;
+        bottom: 20%;
+        animation-delay: -7s;
+        transform: rotate(170deg);
+      }
+      @keyframes drift {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 15px 25px;
+        }
+      }
+      section {
+        padding: 105px 22px;
+        scroll-margin-top: 18px;
+      }
+      .section-wrap {
+        width: min(1080px, 100%);
+        margin: 0 auto;
+      }
+      .section-heading {
+        max-width: 690px;
+        margin: 0 auto 55px;
+        text-align: center;
+      }
+      h2 {
+        margin: 12px 0 16px;
+        color: var(--deep);
+        font-size: clamp(2.3rem, 5vw, 4rem);
+        line-height: 1.05;
+      }
+      .section-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .story {
+        background: var(--paper);
+      }
+      .couple-grid {
+        display: grid;
+        grid-template-columns: 1fr 80px 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+      .person {
+        min-height: 330px;
+        padding: 43px 34px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, #fffdf9, #f4f0e8);
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .person::before {
+        content: "";
+        display: block;
+        width: 42px;
+        height: 1px;
+        margin: 0 auto 24px;
+        background: var(--gold);
+      }
+      .person-label {
+        color: var(--rose);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .person h3 {
+        margin: 12px 0 4px;
+        color: var(--deep);
+        font-size: 2.35rem;
+      }
+      .qualification {
+        margin: 0 0 22px;
+        color: var(--gold);
+        font-size: 0.76rem;
+        letter-spacing: 0.12em;
+      }
+      .person p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.85;
+      }
+      .between {
+        color: var(--rose);
+        font:
+          400 2.5rem "Playfair Display",
+          serif;
+        text-align: center;
+      }
+      .events {
+        position: relative;
+        overflow: hidden;
+        background: var(--deep);
+        color: #fff;
+      }
+      .events::before {
+        content: "*";
+        position: absolute;
+        top: 55px;
+        right: 9%;
+        color: rgba(255, 255, 255, 0.12);
+        font-size: 9rem;
+      }
+      .events h2 {
+        color: #fff;
+      }
+      .events .eyebrow {
+        color: #d9bfa2;
+      }
+      .events .section-heading p {
+        color: #c2cec5;
+      }
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 14px 0 4px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold) 8%,
+          var(--gold) 92%,
+          transparent
+        );
+        transform: translateX(-50%) scaleY(0);
+        transform-origin: top;
+        transition: transform 1.5s ease;
+      }
+      .timeline.is-visible::before {
+        transform: translateX(-50%) scaleY(1);
+      }
+      .timeline-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 82px 1fr;
+        align-items: center;
+        min-height: 205px;
+      }
+      .timeline-marker {
+        grid-column: 2;
+        grid-row: 1;
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        margin: auto;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        background: var(--deep);
+        color: #f2d9cf;
+        font-size: 1.35rem;
+        box-shadow:
+          0 0 0 8px var(--deep),
+          0 0 0 9px rgba(184, 150, 93, 0.42);
+      }
+      .timeline-card {
+        grid-row: 1;
+        padding: 28px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .timeline-item:nth-child(odd) .timeline-card {
+        grid-column: 1;
+        text-align: right;
+      }
+      .timeline-item:nth-child(even) .timeline-card {
+        grid-column: 3;
+      }
+      .timeline-item.is-visible .timeline-card {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .timeline-number {
+        color: #d9bfa2;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .timeline-card h3 {
+        margin: 8px 0 10px;
+        color: #f2d9cf;
+        font-size: 1.65rem;
+      }
+      .timeline-date {
+        color: #fff;
+        font-size: 0.88rem;
+      }
+      .timeline-time {
+        margin: 4px 0 12px;
+        color: #d9e4da;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .timeline-description {
+        margin: 0;
+        color: #bdc9bf;
+        font-size: 0.78rem;
+        line-height: 1.75;
+      }
+      .event-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .event-card {
+        position: relative;
+        padding: 38px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.06);
+        text-align: center;
+      }
+      .event-card::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+      }
+      .event-card h3 {
+        position: relative;
+        margin: 0 0 14px;
+        color: #f2d9cf;
+        font-size: 1.75rem;
+      }
+      .event-date {
+        font-size: 0.9rem;
+      }
+      .event-time {
+        margin: 10px 0 0;
+        color: #d2ded4;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        max-width: 670px;
+        margin: 55px auto 0;
+      }
+      .count-box {
+        padding: 20px 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        text-align: center;
+      }
+      .count-box strong {
+        display: block;
+        color: #fff;
+        font-size: 2.2rem;
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      .count-box span {
+        color: #b8c6bb;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .venue-card {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: center;
+        gap: 50px;
+        padding: 48px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+      .venue-art {
+        min-height: 280px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #d6dfd5;
+        background: radial-gradient(circle at 50% 45%, #fffdf9, #e7eee7);
+        color: var(--gold);
+      }
+      .venue-art span {
+        width: 124px;
+        height: 124px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        font:
+          400 4rem "Playfair Display",
+          serif;
+      }
+      .venue-details h3 {
+        margin: 0 0 16px;
+        color: var(--deep);
+        font-size: 2.1rem;
+        line-height: 1.15;
+      }
+      .address {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.9;
+      }
+      .venue-details .button {
+        margin-top: 25px;
+      }
+      .hosts {
+        background: #edf1eb;
+        text-align: center;
+      }
+      .host-list {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 2.1;
+      }
+      .host-list strong {
+        display: block;
+        color: #b9ad96;
+        font:
+          400 1.35rem "Playfair Display",
+          serif;
+      }
+      .contact-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+      .contact-row .button {
+        background: transparent;
+        color: var(--deep);
+        border-color: #bac8bb;
+      }
+      .contact-row .button:hover {
+        color: #fff;
+      }
+      footer {
+        padding: 54px 22px;
+        background: #1d2d26;
+        color: #d8e0d8;
+        text-align: center;
+      }
+      .footer-script {
+        color: #e0b6aa;
+        font:
+          400 1.65rem "Playfair Display",
+          serif;
+      }
+      .footer-small {
+        margin-top: 8px;
+        color: #9eb0a3;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      @media (max-width: 760px) {
+        section {
+          padding: 75px 18px;
+        }
+        .couple-grid,
+        .venue-card {
+          grid-template-columns: 1fr;
+        }
+        .between {
+          transform: rotate(90deg);
+          margin: -10px 0;
+        }
+        .person {
+          min-height: 0;
+          padding: 34px 24px;
+        }
+        .venue-card {
+          padding: 20px;
+          gap: 28px;
+        }
+        .venue-art {
+          min-height: auto;
+        }
+        .event-grid {
+          grid-template-columns: 1fr;
+        }
+        .timeline {
+          padding-left: 28px;
+        }
+        .timeline::before {
+          left: 8px;
+          transform: scaleY(0);
+        }
+        .timeline.is-visible::before {
+          transform: scaleY(1);
+        }
+        .timeline-item {
+          display: block;
+          min-height: 0;
+          padding: 0 0 28px 34px;
+        }
+        .timeline-marker {
+          position: absolute;
+          top: 25px;
+          left: -20px;
+          width: 46px;
+          height: 46px;
+          font-size: 1.05rem;
+          box-shadow:
+            0 0 0 6px var(--deep),
+            0 0 0 7px rgba(184, 150, 93, 0.42);
+        }
+        .timeline-card,
+        .timeline-item:nth-child(odd) .timeline-card,
+        .timeline-item:nth-child(even) .timeline-card {
+          text-align: left;
+          padding: 25px 22px;
+        }
+        .count-box strong {
+          font-size: 1.65rem;
+        }
+        .hero::before {
+          width: 125vw;
+          height: 125vw;
+        }
+        .hero::after {
+          width: 145vw;
+          height: 145vw;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+          scroll-padding-top: 0;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* Black & gold luxury theme */
+      :root {
+        --ivory: #090909;
+        --paper: #11110f;
+        --sage: #c9a85b;
+        --deep: #050505;
+        --gold: #d4af5a;
+        --rose: #e0bd6b;
+        --ink: #f2ead8;
+        --muted: #b9ad96;
+        --line: rgba(212, 175, 90, 0.3);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      }
+      body {
+        background: #090909;
+        color: var(--ink);
+      }
+      .welcome-screen,
+      .hero {
+        background: radial-gradient(
+          circle at 50% 35%,
+          #242018 0%,
+          #0d0d0c 48%,
+          #030303 100%
+        );
+      }
+      .welcome-screen::before,
+      .welcome-screen::after,
+      .hero::before,
+      .hero::after {
+        border-color: rgba(212, 175, 90, 0.28);
+      }
+      .welcome-title,
+      h1,
+      h2,
+      .person h3,
+      .venue-details h3 {
+        color: #f1e4c7;
+      }
+      .welcome-kicker,
+      .eyebrow,
+      .hero-date,
+      .scroll-cue,
+      .person-label {
+        color: var(--gold);
+      }
+      .welcome-subtitle,
+      .hero-lede {
+        color: #cbbd9f;
+      }
+      .welcome-button,
+      .button {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, #b88a32, #f0d27b 48%, #a87625);
+        color: #100e09;
+        box-shadow: 0 10px 28px rgba(212, 175, 90, 0.15);
+      }
+      .welcome-button:hover,
+      .welcome-button:focus-visible,
+      .button:hover,
+      .button:focus-visible {
+        background: linear-gradient(135deg, #e4bf62, #fff0a8 48%, #c39135);
+        color: #090909;
+      }
+      .ring {
+        border-color: var(--gold);
+        box-shadow:
+          0 0 0 5px rgba(212, 175, 90, 0.09),
+          inset 0 0 14px rgba(212, 175, 90, 0.2);
+      }
+      .ring::after {
+        border-color: var(--gold);
+        background: #11110f;
+      }
+      .sparkle,
+      .venue-art {
+        color: var(--gold);
+      }
+      .story,
+      .venue-card,
+      .person {
+        background: linear-gradient(145deg, #151512, #0d0d0c);
+      }
+      .person,
+      .venue-card {
+        border-color: rgba(212, 175, 90, 0.24);
+      }
+      .person p,
+      .section-heading p,
+      .address,
+      .host-list {
+        color: #b9ad96;
+      }
+      .qualification {
+        color: var(--gold);
+      }
+      .events {
+        background: #050505;
+      }
+      .events::before {
+        color: rgba(212, 175, 90, 0.12);
+      }
+      .events .eyebrow {
+        color: var(--gold);
+      }
+      .events .section-heading p,
+      .timeline-description {
+        color: #b9ad96;
+      }
+      .timeline::before {
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold) 8%,
+          var(--gold) 92%,
+          transparent
+        );
+      }
+      .timeline-marker {
+        background: #0b0b0a;
+        color: var(--gold);
+        box-shadow:
+          0 0 0 8px #050505,
+          0 0 0 9px rgba(212, 175, 90, 0.42);
+      }
+      .timeline-card,
+      .event-card {
+        border-color: rgba(212, 175, 90, 0.28);
+        background: linear-gradient(
+          145deg,
+          rgba(212, 175, 90, 0.1),
+          rgba(255, 255, 255, 0.025)
+        );
+      }
+      .timeline-card h3,
+      .event-card h3 {
+        color: #edcf83;
+      }
+      .timeline-date,
+      .event-date {
+        color: #f4ead2;
+      }
+      .timeline-time,
+      .event-time {
+        color: #c9b98e;
+      }
+      .count-box {
+        border-color: rgba(212, 175, 90, 0.4);
+      }
+      .count-box strong {
+        color: #f0d27b;
+      }
+      .count-box span {
+        color: #b9ad96;
+      }
+      .venue-art {
+        border-color: rgba(212, 175, 90, 0.25);
+        background: radial-gradient(circle at 50% 45%, #282317, #0d0d0c);
+      }
+      .venue-art span {
+        border-color: var(--gold);
+      }
+      .hosts {
+        background: #12120f;
+      }
+      .contact-row .button {
+        background: transparent;
+        color: var(--gold);
+      }
+      .contact-row .button:hover {
+        background: var(--gold);
+        color: #090909;
+      }
+      footer {
+        background: #020202;
+        color: #d8c99e;
+        border-top: 1px solid rgba(212, 175, 90, 0.2);
+      }
+      .footer-script {
+        color: #e5c76e;
+      }
+      .footer-small {
+        color: #9e906c;
+      }
+    </style>
+  </head>
+  <body class="invitation-locked">
+    <section
+      class="welcome-screen"
+      id="welcomeScreen"
+      aria-label="Welcome to the wedding invitation"
+    >
+      <span class="welcome-flower f1" aria-hidden="true"></span
+      ><span class="welcome-flower f2" aria-hidden="true"></span
+      ><span class="welcome-flower f3" aria-hidden="true"></span
+      ><span class="welcome-flower f4" aria-hidden="true"></span>
+      <div class="welcome-content">
+        <div class="welcome-rings" aria-label="Wedding rings illustration">
+          <span class="ring ring-left"></span
+          ><span class="ring ring-right"></span
+          ><span class="sparkle one">✦</span><span class="sparkle two">✦</span
+          ><span class="sparkle three">✦</span>
+        </div>
+        <div class="welcome-kicker">A wedding invitation</div>
+        <h1 class="welcome-title">Shivani <span>&amp;</span> Rohan</h1>
+        <p class="welcome-subtitle">Together Forever – A Celebration of Love</p>
+        <button class="welcome-button" id="openInvitation" type="button">
+          Open Wedding Invitation
+        </button>
+      </div>
+    </section>
+    <header class="hero" id="top">
+      <span class="petal p1" aria-hidden="true"></span
+      ><span class="petal p2" aria-hidden="true"></span
+      ><span class="petal p3" aria-hidden="true"></span>
+      <div class="hero-inner">
+        <div class="monogram" aria-hidden="true">S&amp;R</div>
+        <div class="eyebrow">Together with our families</div>
+        <h1>Shivani</h1>
+        <div class="amp">&amp;</div>
+        <h1>Rohan</h1>
+        <p class="hero-lede">
+          Two hearts. Two families. One beautiful beginning.<br />Together with
+          our families, we invite you to celebrate our wedding.
+        </p>
+        <div class="hero-date">Saturday, 2 January 2027</div>
+        <br /><a class="button" href="#celebration">Explore Invitation</a>
+      </div>
+      <a class="scroll-cue" href="#celebration">Discover</a>
+    </header>
+    <main>
+      <section class="story" id="celebration">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="eyebrow">The celebration</div>
+            <h2>A beautiful beginning</h2>
+            <p>
+              With the blessings of our elders and the love of our families, we
+              invite you to celebrate the wedding of Shivani and Rohan.
+            </p>
+          </div>
+          <div class="couple-grid">
+            <article class="person">
+              <div class="person-label">The Bride</div>
+              <h3>Shivani</h3>
+              <div class="qualification">M.B.A.</div>
+              <p>
+                Daughter of Mrs. Kiran and Mr. Rajendra Padurang Zoting (Wani),
+                presently residing in Upnagar, Nashik; and niece of Mr. Ravindra
+                Jagannath More (Nashik).
+              </p>
+            </article>
+            <div class="between" aria-hidden="true">&amp;</div>
+            <article class="person">
+              <div class="person-label">The Groom</div>
+              <h3>Dr. Rohan</h3>
+              <div class="qualification">
+                B.D.S. &middot; M.B.A. &middot; Tec.M
+              </div>
+              <p>
+                Younger son of Dr. Mrs. Shobha and Mr. Arun Karbhari Sable,
+                originally from Sinnar and presently residing in Kalyan, Thane
+                district.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="events" id="events">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="eyebrow">Save the dates</div>
+            <h2>Wedding festivities</h2>
+            <p>Two moments, one joyful celebration.</p>
+          </div>
+          <div class="timeline" id="timeline">
+            <article class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-number">Event 01</div>
+                <h3>Ring Ceremony</h3>
+                <div class="timeline-date">Friday, 1 January 2027</div>
+                <div class="timeline-time">5:00 PM onwards</div>
+                <p class="timeline-description">
+                  A beautiful beginning to our forever. Join us as we celebrate
+                  the exchange of rings and the beginning of a new journey
+                  together.
+                </p>
+              </div>
+              <div class="timeline-marker" aria-hidden="true">&#128141;</div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker" aria-hidden="true">&#10047;</div>
+              <div class="timeline-card">
+                <div class="timeline-number">Event 02</div>
+                <h3>Haldi Ceremony</h3>
+                <div class="timeline-date">Friday, 1 January 2027</div>
+                <div class="timeline-time">7:00 PM onwards</div>
+                <p class="timeline-description">
+                  A celebration filled with sunshine, turmeric, laughter and
+                  blessings. Join us for this joyful pre-wedding celebration.
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-number">Event 03</div>
+                <h3>Wedding Ceremony</h3>
+                <div class="timeline-date">Saturday, 2 January 2027</div>
+                <div class="timeline-time">
+                  6:30 PM · Auspicious Godhuli Muhurat
+                </div>
+                <p class="timeline-description">
+                  Join us as two hearts become one and we begin our beautiful
+                  journey together.
+                </p>
+              </div>
+              <div class="timeline-marker" aria-hidden="true">&#10084;</div>
+            </article>
+          </div>
+          <div class="countdown" aria-label="Countdown to the wedding ceremony">
+            <div class="count-box">
+              <strong id="days">--</strong><span>Days</span>
+            </div>
+            <div class="count-box">
+              <strong id="hours">--</strong><span>Hours</span>
+            </div>
+            <div class="count-box">
+              <strong id="minutes">--</strong><span>Minutes</span>
+            </div>
+            <div class="count-box">
+              <strong id="seconds">--</strong><span>Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="venue">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="eyebrow">The venue</div>
+            <h2>Where we celebrate</h2>
+          </div>
+          <div class="venue-card">
+            <div class="venue-details">
+              <h3>Majestic Palace Lawns &amp; Resort</h3>
+              <div class="address">
+                Nandur Naka &ndash; Jatra Link Road,<br />Chhatrapati Sambhaji
+                Nagar Road,<br />Nashik &ndash; 422003, Maharashtra, India.
+              </div>
+              <a
+                class="button"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Majestic+Palace+Lawns+and+Resort+Nashik"
+                target="_blank"
+                rel="noopener"
+                >Get Directions &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="hosts" id="contact">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="eyebrow">With love</div>
+            <h2>Your hosts</h2>
+          </div>
+          <div class="host-list">
+            <strong>Mr. Rajendra Pandurang Zoting</strong>Mrs. Kiran Rajendra
+            Zoting<br />Mr. Tejas Rajendra Zoting<br /><strong
+              >The Zoting Family</strong
+            >
+          </div>
+          <div class="section-heading" style="margin: 48px auto 0">
+            <div class="eyebrow">For any assistance</div>
+          </div>
+          <div class="contact-row">
+            <a class="button" href="tel:+919270422526">+91 92704 22526</a
+            ><a class="button" href="tel:+919762738881">+91 97627 38881</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-script">With love, Shivani &amp; Rohan</div>
+      <div class="footer-small">We look forward to celebrating with you</div>
+    </footer>
+    <script>
+      (function () {
+        const body = document.body;
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        const openButton = document.getElementById("openInvitation");
+        openButton.addEventListener("click", function () {
+          body.classList.add("main-reveal");
+          body.classList.remove("invitation-locked");
+          welcomeScreen.classList.add("is-opening");
+          window.setTimeout(function () {
+            welcomeScreen.remove();
+            document
+              .getElementById("celebration")
+              .scrollIntoView({ behavior: "smooth" });
+          }, 1000);
+        });
+      })();
+      (function () {
+        const timeline = document.getElementById("timeline");
+        const items = timeline.querySelectorAll(".timeline-item");
+        if (!("IntersectionObserver" in window)) {
+          timeline.classList.add("is-visible");
+          items.forEach(function (item) {
+            item.classList.add("is-visible");
+          });
+          return;
+        }
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 },
+        );
+        const timelineObserver = new IntersectionObserver(
+          function (entries) {
+            if (entries[0].isIntersecting) {
+              timeline.classList.add("is-visible");
+              timelineObserver.disconnect();
+            }
+          },
+          { threshold: 0.05 },
+        );
+        items.forEach(function (item) {
+          observer.observe(item);
+        });
+        timelineObserver.observe(timeline);
+      })();
+      (function () {
+        const target = new Date("2027-01-02T18:30:00+05:30").getTime();
+        const units = {
+          days: 86400000,
+          hours: 3600000,
+          minutes: 60000,
+          seconds: 1000,
+        };
+        function updateCountdown() {
+          let remaining = Math.max(0, target - Date.now());
+          Object.entries(units).forEach(([name, value]) => {
+            const amount =
+              name === "days"
+                ? Math.floor(remaining / value)
+                : Math.floor(remaining / value) % (name === "hours" ? 24 : 60);
+            document.getElementById(name).textContent = String(amount).padStart(
+              2,
+              "0",
+            );
+          });
+        }
+        updateCountdown();
+        window.setInterval(updateCountdown, 1000);
+      })();
+    </script>
+  </body>
+</html>
