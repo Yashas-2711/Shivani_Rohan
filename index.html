@@ -16,7 +16,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://wedding-patrika-concepts.rohansabale.chatgpt.site/style.css?v=13"
+      href="style.css"
     />
     <style>
       /* Responsive layout overrides */
@@ -78,11 +78,20 @@
         margin-right: auto;
       }
 
+      /* This static page has no reveal script, so content must start visible. */
+      .reveal,
+      .reveal.revealed {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+      }
+
       @media (max-width: 900px) {
         header {
           padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
         }
 
+        .temple .hero,
         .hero {
           min-height: auto;
           padding: clamp(2rem, 7vw, 4rem) clamp(1rem, 5vw, 3rem) 4rem;
@@ -102,6 +111,10 @@
           max-width: 42rem;
           margin: 0 auto;
           text-align: center;
+        }
+
+        .temple .names {
+          margin-top: 0;
         }
 
         .intro {
@@ -165,6 +178,7 @@
           padding-bottom: 3rem;
         }
 
+        .temple .intro h1,
         .intro h1 {
           font-size: clamp(2.25rem, 11vw, 4rem);
           line-height: 1.05;
@@ -251,7 +265,7 @@
     <header>
       <a
         class="brand"
-        href="https://wedding-patrika-concepts.rohansabale.chatgpt.site/#"
+        href="#"
         >R &amp; S<span>THE WEDDING CELEBRATION</span></a
       >
     </header>
@@ -274,7 +288,7 @@
         </div>
         <figure class="portrait">
           <img
-            src="https://wedding-patrika-concepts.rohansabale.chatgpt.site/assets/wedding-sherwani.png"
+            src="assets/wedding-sherwani.png"
             alt="The couple looking at one another"
           />
           <figcaption>TOGETHER, A NEW BEGINNING</figcaption>
@@ -292,7 +306,7 @@
           </p>
           <a
             class="discover"
-            href="https://wedding-patrika-concepts.rohansabale.chatgpt.site/#celebration"
+            href="#celebration"
             >Explore the celebrations</a
           >
         </div>
